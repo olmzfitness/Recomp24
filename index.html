@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101713">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Recomp 24">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>Recomp 24 · Fitness Tracker</title>
+<style>
+:root{color-scheme:dark;--bg:#0b100d;--panel:#141d17;--panel2:#1b2820;--line:#29382e;--muted:#a5b4a9;--text:#f2f7f2;--green:#8be0a5;--green2:#2e8b57;--amber:#f2c879}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1000px 500px at 50% -150px,#1d3b29 0%,transparent 70%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(24px + env(safe-area-inset-bottom))}
+main{max-width:760px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0 16px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:800}.top h1{font-size:26px;margin:5px 0 0}.date{font-size:12px;color:var(--muted);text-align:right}
+.card{background:linear-gradient(145deg,var(--panel),#111914);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 8px 28px #0003}.hero{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.hero strong{font-size:32px}.hero p{margin:5px 0;color:var(--muted);font-size:13px}.ring{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) var(--p),#29382e 0);position:relative}.ring:before{content:"";position:absolute;inset:7px;background:var(--panel);border-radius:50%}.ring span{position:relative;font-weight:800;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.metric{background:var(--panel2);border-radius:14px;padding:13px}.metric label{font-size:12px;color:var(--muted)}.metric .num{font-size:21px;font-weight:800;margin:5px 0}.metric small{color:var(--muted);font-size:11px}.bar{height:7px;background:#314036;border-radius:9px;overflow:hidden;margin-top:9px}.bar i{display:block;height:100%;background:var(--green);width:0%;border-radius:9px}
+h2{font-size:17px;margin:0 0 12px}.section-head{display:flex;justify-content:space-between;align-items:center}.section-head span{font-size:11px;color:var(--muted)}
+label.field{display:block;font-size:12px;color:var(--muted);margin:8px 0 5px}input,select{width:100%;background:#0d1510;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font-size:16px;min-width:0}input:focus,select:focus{outline:2px solid var(--green2)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.btn{border:0;border-radius:11px;background:var(--green);color:#102016;font-weight:800;padding:13px 16px;font-size:14px;width:100%;margin-top:12px}.btn.secondary{background:#26372c;color:var(--text);border:1px solid var(--line)}.checks{display:grid;gap:10px}.check{display:flex;align-items:center;gap:10px;background:var(--panel2);padding:11px;border-radius:11px}.check input{width:19px;height:19px;accent-color:var(--green)}.check span{font-size:14px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.records{display:grid;gap:8px}.record{display:flex;justify-content:space-between;gap:10px;padding:10px;background:var(--panel2);border-radius:10px;font-size:13px}.record b{color:var(--green)}.tabs{display:flex;gap:8px;overflow:auto;margin:8px 0 14px}.tabs button{white-space:nowrap;background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:9px 13px;border-radius:20px}.tabs button.active{background:var(--green);color:#102016;font-weight:800}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:18px 0} .danger{color:#ffb1a8}
+@media(min-width:600px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.formgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<main>
+<header class="top"><div><div class="eyebrow">YOUR 24-WEEK TRANSFORMATION</div><h1>RECOMP <span style="color:var(--green)">24</span></h1></div><div class="date" id="today"></div></header>
+<section class="card hero"><div><div class="eyebrow">OBJETIVO DIARIO</div><strong id="kcalTotal">0 <small style="font-size:14px;color:var(--muted)">/ 2.700 kcal</small></strong><p id="kcalMessage">Registra tus comidas y hábitos de hoy.</p></div><div class="ring" id="kcalRing" style="--p:0%"><span id="kcalPct">0%</span></div></section>
+<section class="grid">
+<div class="metric"><label>Proteína</label><div class="num"><span id="proteinNow">0</span><small> / 190 g</small></div><div class="bar"><i id="proteinBar"></i></div></div>
+<div class="metric"><label>Carbohidratos</label><div class="num"><span id="carbNow">0</span><small> / 305 g</small></div><div class="bar"><i id="carbBar"></i></div></div>
+<div class="metric"><label>Grasas</label><div class="num"><span id="fatNow">0</span><small> / 80 g</small></div><div class="bar"><i id="fatBar"></i></div></div>
+<div class="metric"><label>Agua</label><div class="num"><span id="waterNow">0</span><small> / 3 L</small></div><div class="bar"><i id="waterBar"></i></div></div>
+</section>
+<nav class="tabs"><button class="active" data-tab="daily">Hoy</button><button data-tab="progress">Progreso</button><button data-tab="history">Historial</button></nav>
+<div id="daily">
+<section class="card"><h2>Registrar comida</h2><div class="formgrid">
+<div><label class="field" for="mealName">Comida</label><input id="mealName" placeholder="Ej. Almuerzo"></div>
+<div><label class="field" for="mealKcal">Calorías</label><input id="mealKcal" type="number" min="0" placeholder="650"></div>
+<div><label class="field" for="mealProtein">Proteína (g)</label><input id="mealProtein" type="number" min="0" placeholder="45"></div>
+<div><label class="field" for="mealCarbs">Carbohidratos (g)</label><input id="mealCarbs" type="number" min="0" placeholder="70"></div>
+<div><label class="field" for="mealFat">Grasas (g)</label><input id="mealFat" type="number" min="0" placeholder="18"></div>
+</div><button class="btn" id="addMeal">+ Añadir comida</button><div class="records" id="mealList" style="margin-top:12px"></div></section>
+<section class="card"><h2>Agua y actividad</h2><div class="formgrid">
+<div><label class="field" for="waterInput">Agua (litros)</label><input id="waterInput" type="number" min="0" step=".1" placeholder="0.5"></div>
+<div><label class="field" for="stepsInput">Pasos</label><input id="stepsInput" type="number" min="0" placeholder="8000"></div>
+<div><label class="field" for="sleepInput">Sueño (horas)</label><input id="sleepInput" type="number" min="0" step=".1" placeholder="8"></div>
+</div><label class="field" for="workoutInput">Entrenamiento</label><select id="workoutInput"><option value="">Selecciona...</option><option>Upper</option><option>Lower</option><option>Push</option><option>Pull</option><option>Legs</option><option>Descanso / recuperación</option></select><button class="btn" id="saveActivity">Guardar actividad</button></section>
+<section class="card"><div class="section-head"><h2>Hábitos diarios</h2><span id="habitCount">0 / 6</span></div><div class="checks" id="habits"></div></section>
+</div>
+<div id="progress" hidden>
+<section class="card"><h2>Mediciones corporales</h2><p class="muted">Registra tu peso y cintura con regularidad, idealmente en condiciones similares.</p><div class="formgrid">
+<div><label class="field" for="weightInput">Peso (kg)</label><input id="weightInput" type="number" step=".1" placeholder="95"></div>
+<div><label class="field" for="waistInput">Cintura (cm)</label><input id="waistInput" type="number" step=".1" placeholder="Ej. 98"></div>
+<div><label class="field" for="measureDate">Fecha</label><input id="measureDate" type="date"></div>
+</div><button class="btn" id="saveMeasure">Guardar medición</button><div id="measureList" class="records" style="margin-top:12px"></div></section>
+<section class="card"><h2>Tu meta de 24 semanas</h2><div class="metric"><label>Días registrados</label><div class="num" id="daysTracked">0</div><small>Los registros se guardan en este dispositivo.</small></div><p class="muted">Evalúa también tu fuerza, fotografías y cómo te queda la ropa. El peso por sí solo no cuenta toda la historia.</p></section>
+</div>
+<div id="history" hidden><section class="card"><h2>Resumen de registros</h2><div id="historyList" class="records"></div><button class="btn secondary" id="exportData">Exportar copia de mis datos (JSON)</button><button class="btn secondary danger" id="clearData">Borrar todos los datos de este dispositivo</button><p class="muted">Haz una exportación periódica para tener una copia de seguridad.</p></section></div>
+<footer>RECOMP 24 · Constancia antes que perfección.<br>Los datos se guardan localmente en este navegador.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), today=()=>new Date().toLocaleDateString('en-CA');
+const KEY='recomp24-data-v1', goals={kcal:2700,protein:190,carbs:305,fat:80,water:3};
+const habitsText=['Cumplí mis calorías objetivo','Llegué a mi objetivo de proteína','Completé el entrenamiento o recuperación','Alcancé 8.000 pasos','Me hidraté adecuadamente','Dormí entre 7 y 9 horas'];
+let db={days:{},measurements:[]};
+try{db=JSON.parse(localStorage.getItem(KEY))||db}catch(e){}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function day(){let d=today();return db.days[d]||(db.days[d]={meals:[],habits:[],activity:{}})}
+function totals(){return day().meals.reduce((a,m)=>({kcal:a.kcal+m.kcal,protein:a.protein+m.protein,carbs:a.carbs+m.carbs,fat:a.fat+m.fat}),{kcal:0,protein:0,carbs:0,fat:0})}
+function pct(n,g){return Math.min(100,Math.round(n/g*100))}
+function render(){
+ let t=totals(),d=day(),a=d.activity||{};$('kcalTotal').innerHTML=`${t.kcal.toLocaleString('es-ES')} <small style="font-size:14px;color:var(--muted)">/ 2.700 kcal</small>`;
+ $('kcalPct').textContent=pct(t.kcal,goals.kcal)+'%';$('kcalRing').style.setProperty('--p',pct(t.kcal,goals.kcal)+'%');$('kcalMessage').textContent=t.kcal>goals.kcal?'Has superado tu objetivo de calorías. Revisa el promedio semanal.':'Sigue registrando tus comidas.';
+ [['protein',t.protein],['carbs',t.carbs],['fat',t.fat]].forEach(([k,v])=>{$(k+'Now').textContent=v;$ (k+'Bar').style.width=pct(v,goals[k])+'%'});
+ $('waterNow').textContent=a.water||0;$('waterBar').style.width=pct(a.water||0,3)+'%';
+ $('mealList').innerHTML=d.meals.length?d.meals.map((m,i)=>`<div class="record"><span><b>${esc(m.name)}</b><br>${m.kcal} kcal · P ${m.protein}g · C ${m.carbs}g · G ${m.fat}g</span><button aria-label="Eliminar comida" data-del="${i}" style="background:none;border:0;color:#ffb1a8;font-size:18px">×</button></div>`).join(''):'<p class="muted">Todavía no has añadido comidas.</p>';
+ $('mealList').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{d.meals.splice(+b.dataset.del,1);save();render()});
+ $('habits').innerHTML=habitsText.map((h,i)=>`<label class="check"><input type="checkbox" data-habit="${i}" ${d.habits.includes(i)?'checked':''}><span>${h}</span></label>`).join('');
+ $('habitCount').textContent=d.habits.length+' / 6';$('habits').querySelectorAll('input').forEach(c=>c.onchange=()=>{d.habits=c.checked?[...new Set([...d.habits,+c.dataset.habit])]:d.habits.filter(x=>x!==+c.dataset.habit);save();render()});
+ $('waterInput').value=a.water??'';$('stepsInput').value=a.steps??'';$('sleepInput').value=a.sleep??'';$('workoutInput').value=a.workout??'';
+ renderMeasures();renderHistory();
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+$('today').textContent=new Date().toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+$('addMeal').onclick=()=>{let name=$('mealName').value.trim(),kcal=+$('mealKcal').value,protein=+$('mealProtein').value,carbs=+$('mealCarbs').value,fat=+$('mealFat').value;if(!name||!Number.isFinite(kcal)||kcal<0){alert('Añade el nombre de la comida y sus calorías.');return}day().meals.push({name,kcal,protein,carbs,fat});['mealName','mealKcal','mealProtein','mealCarbs','mealFat'].forEach(id=>$(id).value='');save();render()};
+$('saveActivity').onclick=()=>{day().activity={water:+$('waterInput').value||0,steps:+$('stepsInput').value||0,sleep:+$('sleepInput').value||0,workout:$('workoutInput').value};save();render();alert('Actividad guardada.')};
+$('measureDate').value=today();
+$('saveMeasure').onclick=()=>{let weight=+$('weightInput').value,waist=+$('waistInput').value,date=$('measureDate').value;if(!date||(!weight&&!waist)){alert('Introduce al menos peso o cintura.');return}db.measurements.push({date,weight:weight||null,waist:waist||null});db.measurements.sort((a,b)=>a.date.localeCompare(b.date));save();$('weightInput').value='';$('waistInput').value='';render();};
+function renderMeasures(){$('measureList').innerHTML=db.measurements.slice().reverse().map(m=>`<div class="record"><span>${m.date}</span><b>${m.weight?m.weight+' kg':''}${m.weight&&m.waist?' · ':''}${m.waist?m.waist+' cm cintura':''}</b></div>`).join('')||'<p class="muted">Aún no hay mediciones.</p>';$('daysTracked').textContent=Object.keys(db.days).length}
+function renderHistory(){let keys=Object.keys(db.days).sort().reverse();$('historyList').innerHTML=keys.map(k=>{let d=db.days[k],t=d.meals.reduce((a,m)=>a+m.kcal,0);return `<div class="record"><span>${k}<br>${d.meals.length} comidas · ${d.habits.length}/6 hábitos</span><b>${t} kcal</b></div>`}).join('')||'<p class="muted">No hay días registrados todavía.</p>'}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));['daily','progress','history'].forEach(id=>$(id).hidden=id!==b.dataset.tab);});
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='recomp24-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('clearData').onclick=()=>{if(confirm('¿Seguro que quieres borrar todos los registros guardados en este dispositivo?')){db={days:{},measurements:[]};save();render()}};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>
